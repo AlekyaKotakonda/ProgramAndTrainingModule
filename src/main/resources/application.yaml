@@ -1,0 +1,32 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ProgramAndTraining
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/program_training_db?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    date-format: dd/MM/yyyy
+
+logging:
+  level:
+    root: INFO
+    com.cognizant.ProgramAndTraining: DEBUG
+    org.hibernate.SQL: DEBUG
